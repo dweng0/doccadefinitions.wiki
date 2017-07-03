@@ -22,25 +22,24 @@ If the parser finds the @ symbol it will store it as an 'atValue'. If an at valu
 ##The result
 
 So the function above would result in:
-
-`{`
-      `"cursor": 29, //the cursor position once closing comment is found`
-      `"comment": "Represents a book.\r\n ",`
-      `"codeLine": [],`
-      `"commentLineToken": [{`
-            `"atValue": "constructor",`
-            `"curlyValue": "",`
-            `"name": "",`
-            `"comment": "\r"`
-      `}, {`
-            `"atValue": "param",`
-            `"curlyValue": "string",`
-            `"name": "title",`
-            `"comment": "  - The title of the book.\r"`
-      `}, {`
-            `"atValue": "param",`
-            `"curlyValue": "string",`
-            `"name": "author",`
-            `"comment": "  - The author of the book.\r"`
-      `}]`
-`}`
+    {
+      "cursor": 29,
+      "comment": "Represents a book.\r\n ",
+      "codeLine": [],
+      "commentLineToken": [{
+            "atValue": "constructor",
+            "curlyValue": "",
+            "name": "",
+            "comment": "\r"
+      }, {
+            "atValue": "param",
+            "curlyValue": "string",
+            "name": "title",
+            "comment": "  - The title of the book.\r"
+      }, {
+            "atValue": "param",
+            "curlyValue": "string",
+            "name": "author",
+            "comment": "  - The author of the book.\r"
+      }]
+    }

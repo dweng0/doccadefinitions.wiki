@@ -193,3 +193,125 @@ We know we've got two paren values `a` and `b`. And we can strongly type them be
 We know the function returns a number, so we can strongly type the function.
 
 And we have some `@examples` ...But I throw that stuff away... Sorry.
+
+## What about....
+
+Ok so we've covered function usage, what about otherstuff? well lets take a look at namespaces:
+
+    /**
+     * My namespace.
+     * @namespace
+     */
+    var MyNamespace = {
+
+        /**
+         * call foo, foo'
+         * @param {string} beef - a type of meet
+         * @param {boolean} test - determines if test or not
+         * @returns {Backbone.Model} beefModel - a model, of the beef
+         */
+        foo: function(beef, test) {},
+       
+        /**
+        * a value of bar
+        * @type {number}
+        * @private 
+        */
+        bar: 1
+    };
+
+Ok, so I've got a namespace, that also contains a function and a member variable. Lets have a look at the resulting tokens:
+
+      {
+            "file": "namespace.js",
+            "blockTokens": [{
+                  "cursor": 36,
+                  "comment": "My namespace.\r\n     ",
+                  "codeLine": [{
+                        "type": "name",
+                        "value": "var"
+                  }, {
+                        "type": "name",
+                        "value": "MyNamespace"
+                  }],
+                  "commentLineToken": [{
+                        "atValue": "namespace",
+                        "curlyValue": "",
+                        "name": "",
+                        "comment": "\r"
+                  }]
+            }, {
+                  "cursor": 135,
+                  "comment": "call foo, foo'\r\n         ",
+                  "codeLine": [{
+                        "type": "name",
+                        "value": "foo"
+                  }, {
+                        "type": "name",
+                        "value": "function"
+                  }, {
+                        "type": "paren",
+                        "value": "("
+                  }, {
+                        "type": "name",
+                        "value": "beef"
+                  }, {
+                        "type": "name",
+                        "value": "test"
+                  }, {
+                        "type": "paren",
+                        "value": ")"
+                  }],
+                  "commentLineToken": [{
+                        "atValue": "param",
+                        "curlyValue": "string",
+                        "name": "beef",
+                        "comment": "  - a type of meet\r"
+                  }, {
+                        "atValue": "param",
+                        "curlyValue": "boolean",
+                        "name": "test",
+                        "comment": "  - determines if test or not\r"
+                  }, {
+                        "atValue": "returns",
+                        "curlyValue": "Backbone.Model",
+                        "name": "beefModel",
+                        "comment": "  - a model, of the beef\r"
+                  }]
+            }, {
+                  "cursor": 417,
+                  "comment": "a value of bar\r\n        ",
+                  "codeLine": [{
+                        "type": "name",
+                        "value": "bar"
+                  }, {
+                        "type": "number",
+                        "value": "1"
+                  }],
+                  "commentLineToken": [{
+                        "atValue": "type",
+                        "curlyValue": "number",
+                        "name": "",
+                        "comment": " "
+                  }, {
+                        "atValue": "private",
+                        "curlyValue": "",
+                        "name": "",
+                        "comment": " \r"
+                  }]
+            }]
+      }
+      
+Aaaalrighty... 
+
+So firstly, we know its a namespace because in our first block token, we found `@namespace`
+and in its corresponding codeline, we fouund no parenthesis, but we did find a `var` and so we know that the string value after that is the name. So we found: `MyNamespace` (original, i know).
+
+Then in the next code block, we found a function called foo. and we can strongly type its arguments because they are commented. Interestingly. it returns a `Backbone.Model`
+
+Then we found a member variable named bar. and we infered both from its value type and comments, that it is a `number`.
+We also know, that it is `@private`.
+
+
+
+

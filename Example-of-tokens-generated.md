@@ -44,3 +44,64 @@ So the function above would result in:
                   "comment": "  - The author of the book.\r"
             }]
     }
+
+## There's more
+
+You need more then just the comment information, though. You need the 'thing' the comments are associated with, alas we have `"codeLine": [],`.
+
+##What is codeline?
+
+Codeline is used to read the first line of the 'thing' the comment is associated with, it tokenizes it and stores it with the comment tokens. So now, our tokenized file looks like this:
+
+      {
+            "file": "doctest.js",
+            "blockTokens": [{
+                  "cursor": 29,
+                  "comment": "Represents a book.\r\n ",
+                  "codeLine": [{
+                        "type": "name",
+                        "value": "function"
+                  }, {
+                        "type": "name",
+                        "value": "Book"
+                  }, {
+                        "type": "paren",
+                        "value": "("
+                  }, {
+                        "type": "name",
+                        "value": "title"
+                  }, {
+                        "type": "name",
+                        "value": "author"
+                  }, {
+                        "type": "paren",
+                        "value": ")"
+                  }],
+                  "commentLineToken": [{
+                        "atValue": "constructor",
+                        "curlyValue": "",
+                        "name": "",
+                        "comment": "\r"
+                  }, {
+                        "atValue": "param",
+                        "curlyValue": "string",
+                        "name": "title",
+                        "comment": "  - The title of the book.\r"
+                  }, {
+                        "atValue": "param",
+                        "curlyValue": "string",
+                        "name": "author",
+                        "comment": "  - The author of the book.\r"
+                  }]
+            }]
+      }
+
+You can see, we've stored codeline information that is pretty useful.
+
+We the information we have we could infer:
+* We have a class 'constructs'
+* called books 'codeline.name'
+* that takes two parameters
+    * `title: string`
+    * `author: string`
+

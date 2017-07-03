@@ -23,11 +23,11 @@ If the parser finds the @ symbol it will store it as an 'atValue'. If an at valu
 
 So the function above would result in:
     {
-      "cursor": 29,
-      "comment": "Represents a book.\r\n ",
-      "codeLine": [],
-      "commentLineToken": [{
-            "atValue": "constructor",
+    "cursor": 29,
+    "comment": "Represents a book.\r\n ",
+    "codeLine": [],
+    "commentLineToken": [{
+        "atValue": "constructor",
             "curlyValue": "",
             "name": "",
             "comment": "\r"

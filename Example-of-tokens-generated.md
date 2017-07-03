@@ -325,13 +325,9 @@ Now it checks recursively for additional comments to give depth structure to a f
 Aaaalrighty... 
 
 So firstly, we know its a namespace because in our first block token, we found `@namespace`
-and in its corresponding codeline, we fouund no parenthesis, but we did find a `var` and so we know that the string value after that is the name. So we found: `MyNamespace` (original, i know).
+and in its corresponding codeline, we found no parenthesis, but we did find a `var` and so we know that the string value after that is the name. So we found: `MyNamespace` (original, i know).
 
-Then in the next code block, we found a function called foo. and we can strongly type its arguments because they are commented. Interestingly. it returns a `Backbone.Model`
-
-Then we found a member variable named bar. and we infered both from its value type and comments, that it is a `number`.
-We also know, that it is `@private`.
-
+The next comment blocks sit inside the `{` block tags, this means that they are children of the previous comment. So they sit in the `childBlockTokens` array.
 
 
 

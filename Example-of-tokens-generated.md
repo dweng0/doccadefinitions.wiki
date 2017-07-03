@@ -106,3 +106,90 @@ We the information we have we could infer:
     * `author: string`
 * that doesn't return anything `@returns`
 * and is not public `@public`
+
+Now we have to do a little more leg work to get the name, and we would have to be smart about what to return but we can infer a lot based on the information we have.
+
+Lets take a look at a more unorthodox function declaration:
+
+## Working with the unorthodox
+
+Lets look at the below function, declared with dots and numbers.
+
+    /**
+     * Solves equations of the form a * x = b
+     * @example <caption>Example usage of method1.</caption>
+     * // returns 2
+     * globalNS.method1(5, 10);
+     * @param {number} a The first value
+     * @param {number } b The second value
+     * @returns {Number} Returns the value of x for the equation.
+     */
+    globalNS.method1 = function (a, b) {
+        return b / a;
+    };
+
+This results in:
+
+      {
+            "file": "example.js",
+            "blockTokens": [{
+                  "cursor": 39,
+                  "comment": "Solves equations of the form a ",
+                  "codeLine": [{
+                        "type": "name",
+                        "value": "globalNS"
+                  }, {
+                        "type": "name",
+                        "value": "method"
+                  }, {
+                        "type": "number",
+                        "value": "1"
+                  }, {
+                        "type": "name",
+                        "value": "function"
+                  }, {
+                        "type": "paren",
+                        "value": "("
+                  }, {
+                        "type": "name",
+                        "value": "a"
+                  }, {
+                        "type": "name",
+                        "value": "b"
+                  }, {
+                        "type": "paren",
+                        "value": ")"
+                  }],
+                  "commentLineToken": [{
+                        "atValue": "example",
+                        "curlyValue": "",
+                        "name": "",
+                        "comment": " <caption>Example usage of method1.</caption>\r"
+                  }, {
+                        "atValue": "param",
+                        "curlyValue": "number",
+                        "name": "a",
+                        "comment": "  The first value\r"
+                  }, {
+                        "atValue": "param",
+                        "curlyValue": "number ",
+                        "name": "b",
+                        "comment": "  The second value\r"
+                  }, {
+                        "atValue": "returns",
+                        "curlyValue": "Number",
+                        "name": "Returns",
+                        "comment": "  the value of x for the equation.\r"
+                  }]
+            }]
+      }
+
+## Strongly does it.
+
+This is great, we can still infer its name `globalNS.method1` as anything prior to the opening parens (minus `var` and `function`) is the name. So thats good.
+
+We know we've got two paren values `a` and `b`. And we can strongly type them because we have matching 'atvalues'.
+
+We know the function returns a number, so we can strongly type the function.
+
+And we have some `@examples` ...But I throw that stuff away... Sorry.

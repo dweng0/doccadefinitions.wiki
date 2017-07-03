@@ -1,15 +1,15 @@
 As the compile goes through each file it looks for opening comments and builds up a set of tokens for for each opening comment found. Lets take a look at that.
 
 Lets say we have a file that has following in it:
-`/**`
- `* Represents a book.`
- `* @constructor`
- `* @param {string} title - The title of the book.`
- `* @param {string} author - The author of the book.`
- `*/`
-`function Book(title, author) {`
-      `var test = true;`
-`}`
+    /**
+     * Represents a book.
+     * @constructor
+     * @param {string} title - The title of the book.
+     * @param {string} author - The author of the book.
+     */
+    function Book(title, author) {
+          var test = true;
+    }
 
 ##Syntactic breakdown
 

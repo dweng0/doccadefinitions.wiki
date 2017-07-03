@@ -27,19 +27,19 @@ So the function above would result in:
     "comment": "Represents a book.\r\n ",
     "codeLine": [],
     "commentLineToken": [{
-        "atValue": "constructor",
-            "curlyValue": "",
-            "name": "",
-            "comment": "\r"
-      }, {
-            "atValue": "param",
-            "curlyValue": "string",
-            "name": "title",
-            "comment": "  - The title of the book.\r"
-      }, {
-            "atValue": "param",
-            "curlyValue": "string",
-            "name": "author",
-            "comment": "  - The author of the book.\r"
-      }]
+    "atValue": "constructor",
+    "curlyValue": "",
+    "name": "",
+    "comment": "\r"
+    }, {
+    "atValue": "param",
+    "curlyValue": "string",
+    "name": "title",
+    "comment": "  - The title of the book.\r"
+    }, {
+    "atValue": "param",
+    "curlyValue": "string",
+    "name": "author",
+    "comment": "  - The author of the book.\r"
+    }]
     }

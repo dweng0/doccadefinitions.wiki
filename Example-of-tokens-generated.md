@@ -196,8 +196,6 @@ And we have some `@examples` ...But I throw that stuff away... Sorry.
 
 ## What about....
 
-Ok so we've covered function usage, what about otherstuff? well lets take a look at namespaces:
-
     /**
      * My namespace.
      * @namespace
@@ -206,7 +204,7 @@ Ok so we've covered function usage, what about otherstuff? well lets take a look
 
         /**
          * call foo, foo'
-         * @param {string} beef - a type of meat
+         * @param {string} beef - a type of meet
          * @param {boolean} test - determines if test or not
          * @returns {Backbone.Model} beefModel - a model, of the beef
          */
@@ -220,19 +218,96 @@ Ok so we've covered function usage, what about otherstuff? well lets take a look
         bar: 1
     };
 
-Ok, so I've got a namespace, that also contains a function and a member variable. Lets have a look at the resulting tokens:
+Ok, so as i delved deeper into the mix, I noticed a problem slowly emerging, the generated ast was too flat. Basically the flatness made it impossible to work out if a comment was inside a namespace or not, commit: 6b360ee7eea749cb4aaeac705dd188066f439171 made changes to the way a document is read. now it checks for recursively for additional comments to give depth structure to a file. So now you end up with the following syntax tree:
 
-      {
+    [{
             "file": "namespace.js",
             "blockTokens": [{
-                  "cursor": 36,
+                  "cursor": 490,
                   "comment": "My namespace.\r\n     ",
                   "codeLine": [{
-                        "type": "name",
+                        "type": "variableDeclaration",
                         "value": "var"
                   }, {
                         "type": "name",
                         "value": "MyNamespace"
+                  }, {
+                        "type": "fnBody",
+                        "value": "{"
+                  }, {
+                        "type": "fnBody",
+                        "value": "}"
+                  }],
+                  "childBlockTokens": [{
+                        "cursor": 358,
+                        "comment": "call foo, foo'\r\n         ",
+                        "codeLine": [{
+                              "type": "name",
+                              "value": "foo"
+                        }, {
+                              "type": "functionDeclaration",
+                              "value": "function"
+                        }, {
+                              "type": "paren",
+                              "value": "("
+                        }, {
+                              "type": "name",
+                              "value": "beef"
+                        }, {
+                              "type": "name",
+                              "value": "test"
+                        }, {
+                              "type": "paren",
+                              "value": ")"
+                        }, {
+                              "type": "fnBody",
+                              "value": "{"
+                        }, {
+                              "type": "fnBody",
+                              "value": "}"
+                        }],
+                        "childBlockTokens": [],
+                        "commentLineToken": [{
+                              "atValue": "param",
+                              "curlyValue": "string",
+                              "name": "beef",
+                              "comment": "  - a type of meet\r"
+                        }, {
+                              "atValue": "param",
+                              "curlyValue": "boolean",
+                              "name": "test",
+                              "comment": "  - determines if test or not\r"
+                        }, {
+                              "atValue": "returns",
+                              "curlyValue": "Backbone.Model",
+                              "name": "beefModel",
+                              "comment": "  - a model, of the beef\r"
+                        }]
+                  }, {
+                        "cursor": 489,
+                        "comment": "a value of bar\r\n        ",
+                        "codeLine": [{
+                              "type": "name",
+                              "value": "bar"
+                        }, {
+                              "type": "number",
+                              "value": "1"
+                        }, {
+                              "type": "fnBody",
+                              "value": "}"
+                        }],
+                        "childBlockTokens": [],
+                        "commentLineToken": [{
+                              "atValue": "type",
+                              "curlyValue": "number",
+                              "name": "",
+                              "comment": " "
+                        }, {
+                              "atValue": "private",
+                              "curlyValue": "",
+                              "name": "",
+                              "comment": " \r"
+                        }]
                   }],
                   "commentLineToken": [{
                         "atValue": "namespace",
@@ -240,68 +315,9 @@ Ok, so I've got a namespace, that also contains a function and a member variable
                         "name": "",
                         "comment": "\r"
                   }]
-            }, {
-                  "cursor": 135,
-                  "comment": "call foo, foo'\r\n         ",
-                  "codeLine": [{
-                        "type": "name",
-                        "value": "foo"
-                  }, {
-                        "type": "name",
-                        "value": "function"
-                  }, {
-                        "type": "paren",
-                        "value": "("
-                  }, {
-                        "type": "name",
-                        "value": "beef"
-                  }, {
-                        "type": "name",
-                        "value": "test"
-                  }, {
-                        "type": "paren",
-                        "value": ")"
-                  }],
-                  "commentLineToken": [{
-                        "atValue": "param",
-                        "curlyValue": "string",
-                        "name": "beef",
-                        "comment": "  - a type of meat\r"
-                  }, {
-                        "atValue": "param",
-                        "curlyValue": "boolean",
-                        "name": "test",
-                        "comment": "  - determines if test or not\r"
-                  }, {
-                        "atValue": "returns",
-                        "curlyValue": "Backbone.Model",
-                        "name": "beefModel",
-                        "comment": "  - a model, of the beef\r"
-                  }]
-            }, {
-                  "cursor": 417,
-                  "comment": "a value of bar\r\n        ",
-                  "codeLine": [{
-                        "type": "name",
-                        "value": "bar"
-                  }, {
-                        "type": "number",
-                        "value": "1"
-                  }],
-                  "commentLineToken": [{
-                        "atValue": "type",
-                        "curlyValue": "number",
-                        "name": "",
-                        "comment": " "
-                  }, {
-                        "atValue": "private",
-                        "curlyValue": "",
-                        "name": "",
-                        "comment": " \r"
-                  }]
             }]
-      }
-      
+      }]
+
 Aaaalrighty... 
 
 So firstly, we know its a namespace because in our first block token, we found `@namespace`

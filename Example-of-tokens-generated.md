@@ -12,14 +12,14 @@ Lets say we have a file that has following in it:
     var test = true;
     }
 
-##Syntactic breakdown
+## Syntactic breakdown
 
 The first thing the parser does is look for opening tags "/**"
 then it looks for two things, and the code will fork based on this. if it finds non-special text characters (letters and numbers). It will infer that that is a comment and store it as.
 
 If the parser finds the @ symbol it will store it as an 'atValue'. If an at value is found, then until a new line is found '/r/n/' it will associate any other findings with that at value.
 
-##The result
+## The result
 
 So the function above would result in:
 
@@ -49,7 +49,7 @@ So the function above would result in:
 
 You need more then just the comment information, though. You need the 'thing' the comments are associated with, alas we have `"codeLine": [],`.
 
-##What is codeline?
+## What is codeline?
 
 Codeline is used to read the first line of the 'thing' the comment is associated with, it tokenizes it and stores it with the comment tokens. So now, our tokenized file looks like this:
 

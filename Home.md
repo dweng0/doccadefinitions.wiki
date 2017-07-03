@@ -2,7 +2,7 @@ Welcome to the magical world of Docca Definitions(dd).
 
 ## What is it?
 
-Docca definitions is a project that is designed to make transpiling from javascript to typescript (as definitions) a doddle. ...Provided you have your comments in good order.
+DD is a project that is designed to make transpiling from javascript to typescript (as definitions) a doddle. ...Provided you have your comments in good order.
 
 ## How does it work?
 
@@ -21,7 +21,7 @@ take for example:
     var test = true;
     }
 
-DD will look at the comments and the first line and use the two corresponding bits of information to make definitions for your code as strongly types as possible.
+DD will look at the comments and the first line and use the two corresponding bits of information to make definitions for your code as strongly typed as possible.
 
 Using the above example. it will take the information for the function `book` and strongly type it into a typescript class called `Book` that takes a `title:string` and `author:string` in its constructor arguments.
 

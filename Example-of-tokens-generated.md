@@ -1,0 +1,45 @@
+As the compile goes through each file it looks for opening comments and builds up a set of tokens for for each opening comment found. Lets take a look at that.
+
+Lets say we have a file that has following in it:
+`/**`
+ `* Represents a book.`
+ `* @constructor`
+ `* @param {string} title - The title of the book.`
+ `* @param {string} author - The author of the book.`
+ `*/`
+`function Book(title, author) {`
+      `var test = true;`
+`}`
+
+##Syntactic breakdown
+
+The first thing the parser does is look for opening tags "/**"
+then it looks for two things, and the code will fork based on this. if it finds non-special text characters (letters and numbers). It will infer that that is a comment and store it as.
+
+If the parser finds the @ symbol it will store it as an 'atValue'. If an at value is found, then until a new line is found '/r/n/' it will associate any other findings with that at value.
+
+##The result
+
+So the function above would result in:
+
+`{`
+      `"cursor": 29, //the cursor position once closing comment is found`
+      `"comment": "Represents a book.\r\n ",`
+      `"codeLine": [],`
+      `"commentLineToken": [{`
+            `"atValue": "constructor",`
+            `"curlyValue": "",`
+            `"name": "",`
+            `"comment": "\r"`
+      `}, {`
+            `"atValue": "param",`
+            `"curlyValue": "string",`
+            `"name": "title",`
+            `"comment": "  - The title of the book.\r"`
+      `}, {`
+            `"atValue": "param",`
+            `"curlyValue": "string",`
+            `"name": "author",`
+            `"comment": "  - The author of the book.\r"`
+      `}]`
+`}`

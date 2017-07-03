@@ -30,3 +30,9 @@ Using the above example. it will take the information for the function `book` an
 DD is pretty abstract, if you code using namespaces or plain old functions it wont care too much as long as the comments are there to give it a clue. 
 
 There's a more indepth breakdown with some examples over at the [examples page](https://github.com/dweng0/doccadefinitions/wiki/Example-of-tokens-generated)
+
+## Hey
+
+If the project interests you and you'd like to participate, there's still a fair old chunk [left to do](https://github.com/dweng0/doccadefinitions/wiki/Example-of-tokens-generated)
+
+If there are any problems, comments or suggestions, feel free to drop me a message in the WIKI or elsewhere

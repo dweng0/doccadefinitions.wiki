@@ -1,4 +1,4 @@
-As the compile goes through each file it looks for opening comments and builds up a set of tokens for for each opening comment found. Lets take a look at that.
+As the compiler goes through each file it looks for opening comments and builds up a set of tokens for for each opening comment found. Lets take a look at that.
 
 Lets say we have a file that has following in it:
 

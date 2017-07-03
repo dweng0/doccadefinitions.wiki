@@ -98,7 +98,7 @@ Codeline is used to read the first line of the 'thing' the comment is associated
 
 You can see, we've stored codeline information that is pretty useful.
 
-We the information we have we could infer:
+With the information we have we could infer:
 * We have a class `@constructs`
 * called books `codeline.name`
 * that takes two parameters

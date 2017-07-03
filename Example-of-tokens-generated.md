@@ -266,7 +266,7 @@ Ok, so I've got a namespace, that also contains a function and a member variable
                         "atValue": "param",
                         "curlyValue": "string",
                         "name": "beef",
-                        "comment": "  - a type of meet\r"
+                        "comment": "  - a type of meat\r"
                   }, {
                         "atValue": "param",
                         "curlyValue": "boolean",

@@ -218,7 +218,11 @@ And we have some `@examples` ...But I throw that stuff away... Sorry.
         bar: 1
     };
 
-Ok, so as i delved deeper into the mix, I noticed a problem slowly emerging, the generated ast was too flat. Basically the flatness made it impossible to work out if a comment was inside a namespace or not, commit: 6b360ee7eea749cb4aaeac705dd188066f439171 made changes to the way a document is read. now it checks for recursively for additional comments to give depth structure to a file. So now you end up with the following syntax tree:
+Ok, so as i delved deeper into the mix, I noticed a problem slowly emerging, the generated ast was too flat.
+
+Basically the flatness made it impossible to work out if a comment was inside a namespace or not, commit: `6b360ee7eea749cb4aaeac705dd188066f439171` made changes to the way a document is read. 
+
+Now it checks recursively for additional comments to give depth structure to a file. So now you end up with the following syntax tree:
 
     [{
             "file": "namespace.js",
